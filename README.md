@@ -1,16 +1,68 @@
-# React + Vite
+# Prello
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+a trello clone built with react and tailwind. nothing fancy, just a kanban board that works.
 
-Currently, two official plugins are available:
+## tech stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- react (jsx, no typescript)
+- tailwind css v4
+- vite
 
-## React Compiler
+no other libaries used. everything is vanilla.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## features
 
-## Expanding the ESLint configuration
+heres whats currently in there:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**board stuff**
+- multiple boards, you can switch between them from the header
+- editable board title, just click on it
+- board backgrounds, theres a few presets you can pick from
+- export the whole thing as json, import it back later
+- everything saves to localstorage so refreshing dosent lose your data
+
+**lists**
+- add, edit, delete lists
+- duplicate a list with all its cards
+- collapse/expand lists if you dont want to see them
+- sort cards inside a list by priority, due date, title or when they were created
+- drag and drop to reorder lists
+- colored accent bar on top of each list
+
+**cards**
+- add, edit, delete cards
+- drag and drop cards between lists (theres a drop indicator showing where itll go)
+- card labels with colors
+- priority levels - low, medium, high, urgent (shows as a colored dot)
+- due dates with color coding (red if overdue, yellow if its today/tommorow)
+- cover colors on cards
+- checklists with progress bar
+- descriptions with basic markdown support (bold, italic, code, links)
+- duplicate cards
+- archive cards instead of deleting, you can restore them later
+- activity log tracking when card was created, edited or moved
+
+**other stuff**
+- dark mode / light mode toggle
+- search bar that filters cards across all lists
+- filter bar with chips for labels, priority, and due date status
+- undo/redo (ctrl+z, ctrl+y) with like 40 steps of history
+- keyboard shortcut: press f to toggle filters
+- confetti when you move a card to the "Done" list lol
+- empty state message when a list has no cards
+
+## how to run
+
+```
+npm install
+npm run dev
+```
+
+thats it. opens on localhost:5173
+
+## notes
+
+- no backend, everything is client side only
+- data persists in localstorage, clearing browser data will delete everthing
+- the drag and drop is native html5, no drag n drop library
+- icons are all inline svgs, no icon library either
